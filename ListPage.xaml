@@ -13,6 +13,8 @@
             </Editor.Behaviors>
         </Editor>
 
+        <Picker x:Name="ShopPicker" Title="Select a shop"/>
+
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />

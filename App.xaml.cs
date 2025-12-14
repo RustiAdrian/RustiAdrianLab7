@@ -5,7 +5,7 @@ namespace RustiAdrianLab7
 {
     public partial class App : Application
     {
-        static ShoppingListDatabase database;
+        static ShoppingListDatabase? database;
 
         public static ShoppingListDatabase Database
         {

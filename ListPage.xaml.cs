@@ -13,13 +13,40 @@ namespace RustiAdrianLab7
         protected override async void OnAppearing()
         {
             base.OnAppearing();
+
+            // Umple Picker-ul cu magazinele din baza de date
+            var shops = await App.Database.GetShopsAsync();
+            ShopPicker.ItemsSource = shops;
+            ShopPicker.ItemDisplayBinding = new Binding("ShopDetails");
+
             var shopl = (ShopList)BindingContext;
             listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
+
+            // Selectează magazinul corect dacă lista are deja un magazin asignat
+            if (shopl.ShopID != 0)
+            {
+                foreach (Shop s in shops)
+                {
+                    if (s.ID == shopl.ShopID)
+                    {
+                        ShopPicker.SelectedItem = s;
+                        break;
+                    }
+                }
+            }
         }
 
         async void OnSaveButtonClicked(object sender, EventArgs e)
         {
             var slist = (ShopList)BindingContext;
+
+            // Salvează ID-ul magazinului selectat
+            if (ShopPicker.SelectedItem != null)
+            {
+                var selectedShop = (Shop)ShopPicker.SelectedItem;
+                slist.ShopID = selectedShop.ID;
+            }
+
             slist.Date = DateTime.UtcNow;
             await App.Database.SaveShopListAsync(slist);
             await Navigation.PopAsync();
